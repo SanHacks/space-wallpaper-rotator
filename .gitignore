@@ -1,0 +1,29 @@
+# Wallpaper images (users download their own)
+*.jpg
+*.jpeg
+*.png
+*.webp
+*.gif
+
+# Log files
+*.log
+
+# Backup files
+*~
+*.bak
+*.swp
+*.swo
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE files
+.vscode/
+.idea/
+*.sublime-*
+
+# Temporary files
+*.tmp
+.cache/
+

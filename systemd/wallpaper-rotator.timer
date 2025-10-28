@@ -1,0 +1,18 @@
+[Unit]
+Description=Space Wallpaper Rotator Timer
+Requires=wallpaper-rotator.service
+
+[Timer]
+# Change wallpaper every 5 minutes (adjust as needed)
+# For every 1 minute: OnUnitActiveSec=1m
+# For every 5 minutes: OnUnitActiveSec=5m
+# For every 15 minutes: OnUnitActiveSec=15m
+# For every 30 minutes: OnUnitActiveSec=30m
+# For every hour: OnUnitActiveSec=1h
+OnBootSec=30s
+OnUnitActiveSec=5m
+Unit=wallpaper-rotator.service
+
+[Install]
+WantedBy=timers.target
+
