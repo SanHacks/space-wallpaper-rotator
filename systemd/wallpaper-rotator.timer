@@ -3,14 +3,6 @@ Description=Space Wallpaper Rotator Timer
 Requires=wallpaper-rotator.service
 
 [Timer]
-# Change wallpaper every minute by default
-# To change interval: run configure.sh or edit this file
-# Examples:
-#   1m  = every minute (default)
-#   5m  = every 5 minutes
-#   15m = every 15 minutes
-#   30m = every 30 minutes
-#   1h  = every hour
 OnBootSec=30s
 OnUnitActiveSec=1m
 Unit=wallpaper-rotator.service

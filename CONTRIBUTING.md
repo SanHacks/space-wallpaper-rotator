@@ -1,102 +1,56 @@
-# Contributing to Space Wallpaper Rotator
+# Contributing
 
-First off, thank you for considering contributing to Space Wallpaper Rotator! 🌌
+Contributions are welcome! Here's how you can help:
 
-## How Can I Contribute?
+## Reporting Issues
 
-### Reporting Bugs
+Include:
+- Clear title and description
+- Steps to reproduce
+- Expected vs actual behavior
+- System info (Linux distro, DE)
+- Relevant logs from `~/.cache/wallpaper-rotator.log`
 
-Before creating bug reports, please check the existing issues to avoid duplicates. When you create a bug report, include as many details as possible:
+## Pull Requests
 
-- **Use a clear and descriptive title**
-- **Describe the exact steps to reproduce the problem**
-- **Provide specific examples**
-- **Describe the behavior you observed and what you expected**
-- **Include your system information**: Linux distro, desktop environment, versions
-- **Include relevant logs** from `~/.cache/wallpaper-rotator.log`
+1. Fork and create branch from `main`
+2. Follow existing code style
+3. Test on at least one DE
+4. Update docs if needed
+5. Use shellcheck to lint scripts
 
-### Suggesting Features
+### Adding DE Support
 
-Feature suggestions are welcome! Please:
+1. Add detection in `scripts/rotate-wallpaper.sh`
+2. Add wallpaper-setting command
+3. Test thoroughly
+4. Update README
 
-- **Use a clear and descriptive title**
-- **Provide a detailed description of the suggested feature**
-- **Explain why this feature would be useful**
-- **List any alternative solutions or features you've considered**
+### Adding Wallpaper Sources
 
-### Pull Requests
+1. Create new script following existing pattern
+2. Handle errors gracefully
+3. Respect API rate limits
+4. Update README
 
-1. **Fork the repository** and create your branch from `main`
-2. **Follow the existing code style** (Bash best practices)
-3. **Test your changes** on at least one desktop environment
-4. **Update documentation** if needed (README.md, comments)
-5. **Write clear commit messages**
-6. **Ensure scripts remain POSIX-compatible where possible**
-
-#### Coding Standards
-
-- Use shellcheck to lint bash scripts
-- Add comments for complex logic
-- Use meaningful variable names
-- Follow existing indentation (2 spaces)
-- Keep scripts portable across common Linux distributions
-
-### Desktop Environment Support
-
-If you'd like to add support for a new desktop environment:
-
-1. Add detection logic in `scripts/rotate-wallpaper.sh`
-2. Add the wallpaper-setting command for that DE
-3. Test thoroughly on that environment
-4. Update the README with the newly supported DE
-
-### Wallpaper Source Support
-
-Want to add a new wallpaper source? Great!
-
-1. Consider creating a new script like `download-[source]-wallpapers.sh`
-2. Follow the existing pattern in `download-space-wallpapers.sh`
-3. Add error handling and user feedback
-4. Update README with the new source
-5. Respect rate limits and terms of service
-
-## Development Setup
+## Development
 
 ```bash
-# Clone your fork
 git clone https://github.com/YOUR_USERNAME/space-wallpaper-rotator.git
 cd space-wallpaper-rotator
-
-# Install (for testing)
-./install.sh
-
-# Make changes to scripts
-# Test your changes
-# Run uninstall when done
-./uninstall.sh
+./install.sh  # Test your changes
+./uninstall.sh  # Clean up
 ```
 
 ## Testing Checklist
 
-Before submitting a PR, please test:
-
-- [ ] Installation on a fresh system
-- [ ] Wallpaper rotation works
-- [ ] Timer starts and runs correctly
-- [ ] Scripts handle errors gracefully
-- [ ] Uninstallation removes everything cleanly
-- [ ] No broken links in documentation
-
-## Questions?
-
-Feel free to open an issue with your question. We're happy to help!
+- [ ] Fresh install works
+- [ ] Rotation functions
+- [ ] Timer runs correctly
+- [ ] Clean uninstall
+- [ ] No broken docs
 
 ## Code of Conduct
 
-- Be respectful and inclusive
-- Provide constructive feedback
-- Focus on what is best for the community
-- Show empathy towards other contributors
-
-Thank you for contributing! 🚀✨
+Be respectful, provide constructive feedback, focus on what's best for the project.
 
