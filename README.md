@@ -9,11 +9,12 @@ Automatically rotate stunning space wallpapers on your Linux desktop. Downloads 
 ## ✨ Features
 
 - 🌠 **Automatic Downloads** - Fetches stunning space images from NASA's Astronomy Picture of the Day
-- 🔄 **Automatic Rotation** - Changes your wallpaper at customizable intervals (default: 5 minutes)
+- 🔄 **Automatic Rotation** - Changes your wallpaper every minute (fully customizable)
 - 🚀 **Multi-DE Support** - Works with GNOME, KDE Plasma, XFCE, MATE, Cinnamon, and more
 - ⚙️ **Systemd Integration** - Runs automatically on boot, no manual intervention needed
 - 📝 **Detailed Logging** - Track wallpaper changes with timestamps
-- 🎨 **Easy Customization** - Simple configuration for rotation intervals
+- 🎨 **Easy Configuration** - Interactive configuration tool for all settings
+- 🎯 **Smart Config** - Persistent configuration file with sensible defaults
 
 ## 📸 Wallpaper Sources
 
@@ -47,13 +48,16 @@ cd space-wallpaper-rotator
 ./scripts/download-space-wallpapers.sh
 ```
 
-That's it! Your wallpaper will now rotate automatically every 5 minutes.
+That's it! Your wallpaper will now rotate automatically every minute.
 
 ## 🎮 Usage
 
 ### Basic Commands
 
 ```bash
+# Interactive configuration (EASY!)
+configure.sh
+
 # Change wallpaper immediately
 rotate-wallpaper.sh
 
@@ -79,22 +83,37 @@ systemctl --user disable wallpaper-rotator.timer
 systemctl --user enable wallpaper-rotator.timer
 ```
 
-### Customize Rotation Interval
+### Easy Configuration
 
-Edit the timer file:
+The easiest way to customize settings:
+
 ```bash
-nano ~/.config/systemd/user/wallpaper-rotator.timer
+configure.sh
 ```
 
-Change the `OnUnitActiveSec` value:
-- `1m` - every minute
-- `5m` - every 5 minutes (default)
-- `15m` - every 15 minutes
-- `30m` - every 30 minutes
-- `1h` - every hour
-- `6h` - every 6 hours
+This interactive tool lets you change:
+- **Rotation interval** (1 minute, 5 minutes, 15 minutes, etc.)
+- **Wallpaper directory** location
+- **Enable/disable logging**
+- **Download wallpapers** directly
 
-After editing:
+### Manual Configuration
+
+Edit the configuration file:
+```bash
+nano ~/.config/wallpaper-rotator/config
+```
+
+Options:
+- `ROTATION_INTERVAL=1` - Change to any number of minutes
+- `WALLPAPER_DIR` - Change wallpaper directory location
+- `ENABLE_LOGGING` - Set to `true` or `false`
+
+After editing the config, run:
+```bash
+configure.sh
+```
+Or manually update the timer and reload:
 ```bash
 systemctl --user daemon-reload
 systemctl --user restart wallpaper-rotator.timer
@@ -115,13 +134,18 @@ They'll automatically be included in the rotation!
 space-wallpaper-rotator/
 ├── scripts/
 │   ├── rotate-wallpaper.sh          # Main rotation script
-│   └── download-space-wallpapers.sh # NASA APOD downloader
+│   ├── download-space-wallpapers.sh # NASA APOD downloader
+│   └── configure.sh                 # Interactive configuration tool
 ├── systemd/
 │   ├── wallpaper-rotator.service    # Systemd service unit
 │   └── wallpaper-rotator.timer      # Systemd timer unit
+├── config/
+│   └── wallpaper-rotator.conf       # Default configuration template
 ├── install.sh                        # Installation script
 ├── uninstall.sh                      # Uninstallation script
 ├── README.md                         # This file
+├── CONTRIBUTING.md                   # Contributing guidelines
+├── GITHUB_SETUP.md                   # GitHub push instructions
 └── LICENSE                           # MIT License
 ```
 

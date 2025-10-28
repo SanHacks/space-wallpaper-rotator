@@ -3,15 +3,25 @@
 # Space Wallpaper Rotator
 # Automatically changes desktop wallpaper from a directory
 
-WALLPAPER_DIR="$HOME/Pictures/space-wallpapers"
-LOG_FILE="$HOME/.cache/wallpaper-rotator.log"
+# Load configuration file
+CONFIG_FILE="$HOME/.config/wallpaper-rotator/config"
+if [ -f "$CONFIG_FILE" ]; then
+    source "$CONFIG_FILE"
+else
+    # Default configuration
+    WALLPAPER_DIR="$HOME/Pictures/space-wallpapers"
+    LOG_FILE="$HOME/.cache/wallpaper-rotator.log"
+    ENABLE_LOGGING=true
+fi
 
 # Create log directory if it doesn't exist
 mkdir -p "$(dirname "$LOG_FILE")"
 
 # Function to log messages
 log_message() {
-    echo "[$(date '+%Y-%m-%d %H:%M:%S')] $1" >> "$LOG_FILE"
+    if [ "$ENABLE_LOGGING" = true ]; then
+        echo "[$(date '+%Y-%m-%d %H:%M:%S')] $1" >> "$LOG_FILE"
+    fi
 }
 
 # Check if wallpaper directory exists

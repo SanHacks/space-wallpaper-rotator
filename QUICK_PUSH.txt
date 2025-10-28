@@ -1,0 +1,47 @@
+═══════════════════════════════════════════════════════════════
+  🚀 QUICK PUSH TO GITHUB - Space Wallpaper Rotator
+═══════════════════════════════════════════════════════════════
+
+STEP 1: Create GitHub Repository
+─────────────────────────────────────────────────────────────
+1. Go to: https://github.com/new
+2. Repository name: space-wallpaper-rotator
+3. Description: Automatic space wallpaper rotation for Linux
+4. Public repository
+5. DO NOT add README, .gitignore, or license
+6. Click "Create repository"
+
+STEP 2: Push Your Code
+─────────────────────────────────────────────────────────────
+cd ~/Documents/space-wallpaper-rotator
+
+git remote add origin https://github.com/SanHacks/space-wallpaper-rotator.git
+git push -u origin main
+
+STEP 3: Verify
+─────────────────────────────────────────────────────────────
+Visit: https://github.com/SanHacks/space-wallpaper-rotator
+
+═══════════════════════════════════════════════════════════════
+
+✨ Your repository is ready!
+
+📦 What's included:
+  ✅ Automatic wallpaper rotation system
+  ✅ NASA APOD downloader
+  ✅ Install/uninstall scripts
+  ✅ Systemd integration
+  ✅ Multi-DE support
+  ✅ Full documentation
+  ✅ MIT License
+  ✅ Contributing guide
+
+🎯 Current Status:
+  📁 Location: ~/Documents/space-wallpaper-rotator
+  🔧 Commits: 2
+  🌿 Branch: main
+  👤 Author: Gundo Sifhufhi
+  📧 Email: sifhufhisg@gmail.com
+
+═══════════════════════════════════════════════════════════════
+

@@ -19,6 +19,7 @@ NC='\033[0m' # No Color
 INSTALL_DIR="$HOME/.local/bin"
 SYSTEMD_DIR="$HOME/.config/systemd/user"
 WALLPAPER_DIR="$HOME/Pictures/space-wallpapers"
+CONFIG_DIR="$HOME/.config/wallpaper-rotator"
 
 # Check if running as root
 if [ "$EUID" -eq 0 ]; then
@@ -53,6 +54,7 @@ echo "📁 Creating directories..."
 mkdir -p "$INSTALL_DIR"
 mkdir -p "$SYSTEMD_DIR"
 mkdir -p "$WALLPAPER_DIR"
+mkdir -p "$CONFIG_DIR"
 echo -e "${GREEN}✅ Directories created${NC}"
 echo ""
 
@@ -60,9 +62,29 @@ echo ""
 echo "📝 Installing scripts..."
 cp scripts/rotate-wallpaper.sh "$INSTALL_DIR/"
 cp scripts/download-space-wallpapers.sh "$INSTALL_DIR/"
+cp scripts/configure.sh "$INSTALL_DIR/"
 chmod +x "$INSTALL_DIR/rotate-wallpaper.sh"
 chmod +x "$INSTALL_DIR/download-space-wallpapers.sh"
+chmod +x "$INSTALL_DIR/configure.sh"
 echo -e "${GREEN}✅ Scripts installed to $INSTALL_DIR${NC}"
+echo ""
+
+# Create default configuration
+echo "⚙️  Creating configuration file..."
+if [ ! -f "$CONFIG_DIR/config" ]; then
+    cat > "$CONFIG_DIR/config" << EOF
+# Space Wallpaper Rotator Configuration
+# Created on $(date)
+
+WALLPAPER_DIR="$WALLPAPER_DIR"
+ROTATION_INTERVAL=1
+LOG_FILE="$HOME/.cache/wallpaper-rotator.log"
+ENABLE_LOGGING=true
+EOF
+    echo -e "${GREEN}✅ Configuration file created${NC}"
+else
+    echo -e "${YELLOW}ℹ️  Configuration file already exists, keeping existing settings${NC}"
+fi
 echo ""
 
 # Install systemd units
@@ -118,22 +140,21 @@ echo "================================================"
 echo -e "${GREEN}✨ Installation Complete!${NC}"
 echo "================================================"
 echo ""
-echo "Your wallpaper will now rotate automatically every 5 minutes."
+echo "Your wallpaper will now rotate automatically every minute!"
 echo ""
 echo "📋 Quick Commands:"
+echo "  • Configure settings:    configure.sh"
 echo "  • Change wallpaper now:  rotate-wallpaper.sh"
 echo "  • Download wallpapers:   download-space-wallpapers.sh"
 echo "  • Check status:          systemctl --user status wallpaper-rotator.timer"
 echo "  • View logs:             tail -f ~/.cache/wallpaper-rotator.log"
-echo "  • Stop rotation:         systemctl --user stop wallpaper-rotator.timer"
-echo "  • Start rotation:        systemctl --user start wallpaper-rotator.timer"
 echo ""
-echo "⚙️  To customize rotation interval:"
-echo "   Edit: ~/.config/systemd/user/wallpaper-rotator.timer"
-echo "   Then run: systemctl --user daemon-reload"
-echo "             systemctl --user restart wallpaper-rotator.timer"
+echo "⚙️  Easy Configuration:"
+echo "   Run: configure.sh"
+echo "   Change rotation interval, wallpaper directory, and more!"
 echo ""
-echo "📁 Wallpaper directory: $WALLPAPER_DIR"
+echo "📁 Configuration: $CONFIG_DIR/config"
+echo "📁 Wallpapers: $WALLPAPER_DIR"
 echo ""
 echo "🚀 Enjoy your cosmic desktop!"
 echo ""
