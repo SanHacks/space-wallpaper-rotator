@@ -37,7 +37,7 @@ The system can download images from:
 
 ```bash
 # Clone the repository
-git clone https://github.com/yourusername/space-wallpaper-rotator.git
+git clone https://github.com/SanHacks/space-wallpaper-rotator.git
 cd space-wallpaper-rotator
 
 # Run the installer
