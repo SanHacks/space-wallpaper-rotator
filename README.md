@@ -9,7 +9,7 @@ Automatic wallpaper rotation system for Linux with NASA APOD integration.
 ## Features
 
 - Automatic rotation (default: 1 minute, fully customizable)
-- NASA APOD downloader included
+- NASA APOD downloader (random selection from 5-year history)
 - Multi-DE support (GNOME, KDE, XFCE, MATE, Cinnamon, feh)
 - Systemd integration (auto-start on boot)
 - Interactive configuration tool
@@ -27,8 +27,11 @@ cd space-wallpaper-rotator
 # Run the installer
 ./install.sh
 
-# Download wallpapers (optional count argument)
-./scripts/download-space-wallpapers.sh 20
+# Download wallpapers (randomly from NASA APOD's 5-year history)
+./scripts/download-space-wallpapers.sh
+
+# Or specify count
+./scripts/download-space-wallpapers.sh 30
 ```
 
 ## Usage
@@ -36,9 +39,15 @@ cd space-wallpaper-rotator
 ```bash
 configure.sh                                      # Interactive configuration
 rotate-wallpaper.sh                               # Change wallpaper now
-download-space-wallpapers.sh [count]              # Download NASA APOD images
+download-space-wallpapers.sh [count]              # Download wallpapers from NASA
 systemctl --user status wallpaper-rotator.timer   # Check status
 tail -f ~/.cache/wallpaper-rotator.log           # View logs
+```
+
+**Download examples:**
+```bash
+download-space-wallpapers.sh              # 20 images (default)
+download-space-wallpapers.sh 50           # 50 images
 ```
 
 ### Configuration

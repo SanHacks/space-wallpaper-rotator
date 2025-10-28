@@ -1,7 +1,5 @@
 #!/bin/bash
 
-set -e
-
 CONFIG_FILE="$HOME/.config/wallpaper-rotator/config"
 if [ -f "$CONFIG_FILE" ]; then
     source "$CONFIG_FILE"
@@ -9,59 +7,61 @@ else
     WALLPAPER_DIR="$HOME/Pictures/space-wallpapers"
 fi
 
-NUM_IMAGES="${1:-10}"
+NUM_IMAGES="${1:-20}"
 
-echo "🌌 Downloading $NUM_IMAGES space wallpapers to $WALLPAPER_DIR"
+echo "🌌 Downloading $NUM_IMAGES space wallpapers from NASA APOD"
 echo ""
 
 mkdir -p "$WALLPAPER_DIR"
 
 if ! command -v curl &> /dev/null; then
-    echo "❌ Error: curl is not installed"
+    echo "❌ curl not installed"
     echo "   Install: sudo apt install curl"
     exit 1
 fi
-download_apod() {
-    local date="$1"
-    local output_file="$WALLPAPER_DIR/apod_${date}.jpg"
+
+echo "Fetching NASA APOD (going back randomly for variety)..."
+echo ""
+
+downloaded=0
+attempts=0
+max_attempts=$((NUM_IMAGES * 5))
+
+# Go back up to 5 years for variety
+MAX_DAYS_BACK=1825
+
+while [ "$downloaded" -lt "$NUM_IMAGES" ] && [ "$attempts" -lt "$max_attempts" ]; do
+    # Random day within the last 5 years
+    random_days=$((RANDOM % MAX_DAYS_BACK))
+    date_str=$(date -d "$(date +%Y%m%d) - $random_days days" +%Y%m%d 2>/dev/null || date -v-${random_days}d +%Y%m%d 2>/dev/null)
     
-    [ -f "$output_file" ] && { echo "⏭️  Skipping $date"; return; }
+    output_file="$WALLPAPER_DIR/apod_${date_str}.jpg"
     
-    echo "📥 Downloading $date..."
+    if [ -f "$output_file" ]; then
+        ((attempts++))
+        continue
+    fi
     
-    local page_url="https://apod.nasa.gov/apod/ap${date:2}.html"
-    local html=$(curl -s "$page_url")
-    local image_url=$(echo "$html" | grep -oP 'href="image/[^"]+\.(jpg|jpeg|png)"' | head -1 | sed 's/href="//;s/"$//')
+    page_url="https://apod.nasa.gov/apod/ap${date_str:2}.html"
+    html=$(curl -s "$page_url" 2>/dev/null || true)
     
+    image_url=$(echo "$html" | grep -oP 'href="image/[^"]+\.(jpg|jpeg|png)"' | head -1 | sed 's/href="//;s/"$//')
     [ -z "$image_url" ] && image_url=$(echo "$html" | grep -oP 'a href="image/[^"]+\.(jpg|jpeg|png)"' | head -1 | cut -d'"' -f2)
     
     if [ -n "$image_url" ]; then
-        curl -s -o "$output_file" "https://apod.nasa.gov/apod/$image_url"
+        echo "📥 Downloading from $date_str..."
+        curl -s -o "$output_file" "https://apod.nasa.gov/apod/$image_url" 2>/dev/null || true
         
         if [ -f "$output_file" ] && [ $(stat -c%s "$output_file") -gt 10000 ]; then
             echo "✅ $(basename "$output_file")"
+            ((downloaded++))
         else
-            rm -f "$output_file"
-            echo "❌ Failed: $date"
+            rm -f "$output_file" 2>/dev/null || true
         fi
-    else
-        echo "⚠️  No image: $date"
     fi
     
-    sleep 1
-}
-
-echo "Fetching NASA APOD images..."
-echo ""
-
-current_date=$(date +%Y%m%d)
-for i in $(seq 0 $((NUM_IMAGES * 2))); do
-    date_str=$(date -d "$current_date - $i days" +%Y%m%d 2>/dev/null || date -v-${i}d +%Y%m%d 2>/dev/null)
-    
-    [ -n "$date_str" ] && download_apod "$date_str"
-    
-    downloaded=$(find "$WALLPAPER_DIR" -type f \( -name "*.jpg" -o -name "*.png" -o -name "*.jpeg" \) 2>/dev/null | wc -l)
-    [ "$downloaded" -ge "$NUM_IMAGES" ] && break
+    ((attempts++))
+    sleep 0.5
 done
 
 echo ""
